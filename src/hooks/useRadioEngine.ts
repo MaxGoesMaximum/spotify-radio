@@ -42,20 +42,22 @@ export function useRadioEngine(
   // Get the station config for DJ voice/tone
   const station = getStation(store.currentGenre);
 
+  const lastFetchedTrackIdForLyrics = useRef<string | null>(null);
+
   // Fetch lyrics for a track (async, fire-and-forget)
   const fetchTrackLyrics = useCallback((track: SpotifyTrack) => {
     if (!useRadioStore.getState().lyricsEnabled) return;
-    store.setCurrentLyrics(null); // Clear previous lyrics
+    useRadioStore.getState().setCurrentLyrics(null); // Clear previous lyrics
     fetchLyrics(track.name, track.artists[0]?.name, track.duration_ms)
       .then((lyrics) => {
         // Only set if track is still current
         const current = useRadioStore.getState().currentTrack;
         if (current?.id === track.id) {
-          store.setCurrentLyrics(lyrics);
+          useRadioStore.getState().setCurrentLyrics(lyrics);
         }
       })
       .catch(() => { });
-  }, [store]);
+  }, []);
 
   // Track mood point from a track (uses popularity as proxy for audio features)
   const trackMoodPoint = useCallback((track: SpotifyTrack) => {
@@ -183,6 +185,7 @@ export function useRadioEngine(
         store.setPlaying(true);
         store.incrementSessionTrackCount();
         trackMoodPoint(nextTrack);
+        lastFetchedTrackIdForLyrics.current = nextTrack.id;
         fetchTrackLyrics(nextTrack);
 
         // Preload next announcement while song plays
@@ -265,6 +268,7 @@ export function useRadioEngine(
           store.setPlaying(true);
           store.incrementSessionTrackCount();
           trackMoodPoint(firstTrack);
+          lastFetchedTrackIdForLyrics.current = firstTrack.id;
           fetchTrackLyrics(firstTrack);
         } else {
           console.error("Critical: Initial Spotify playback failed. 404 Race Condition?");
@@ -356,6 +360,7 @@ export function useRadioEngine(
             store.setPlaying(true);
             store.incrementSessionTrackCount();
             trackMoodPoint(firstTrack);
+            lastFetchedTrackIdForLyrics.current = firstTrack.id;
             fetchTrackLyrics(firstTrack);
           }
         } catch (error) {
@@ -483,6 +488,7 @@ export function useRadioEngine(
             store.setPlaying(true);
             store.incrementSessionTrackCount();
             trackMoodPoint(nextTrack);
+            lastFetchedTrackIdForLyrics.current = nextTrack.id;
             fetchTrackLyrics(nextTrack);
           }
         }
@@ -497,13 +503,17 @@ export function useRadioEngine(
 
   // Refetch lyrics when lyrics are toggled on while a track is playing
   useEffect(() => {
-    if (store.lyricsEnabled && store.currentTrack && !store.currentLyrics) {
-      fetchTrackLyrics(store.currentTrack);
+    if (store.lyricsEnabled && store.currentTrack) {
+      if (lastFetchedTrackIdForLyrics.current !== store.currentTrack.id) {
+        lastFetchedTrackIdForLyrics.current = store.currentTrack.id;
+        fetchTrackLyrics(store.currentTrack);
+      }
     }
     if (!store.lyricsEnabled) {
-      store.setCurrentLyrics(null);
+      lastFetchedTrackIdForLyrics.current = null;
+      useRadioStore.getState().setCurrentLyrics(null);
     }
-  }, [store.lyricsEnabled, store.currentTrack, store.currentLyrics, fetchTrackLyrics, store]);
+  }, [store.lyricsEnabled, store.currentTrack, fetchTrackLyrics]);
 
   // Sync discovery mode to music-selector singleton
   useEffect(() => {

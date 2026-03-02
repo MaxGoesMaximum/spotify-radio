@@ -16,11 +16,17 @@ const PRECACHE_URLS = [
 
 const CACHEABLE_EXTENSIONS = /\.(js|css|woff2|png|jpg|jpeg|svg|ico|webp)$/;
 
-// Install — pre-cache essential assets
+// Install — pre-cache essential assets, robust against 404s
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(STATIC_CACHE).then((cache) => {
-      return cache.addAll(PRECACHE_URLS);
+    caches.open(STATIC_CACHE).then(async (cache) => {
+      for (const url of PRECACHE_URLS) {
+        try {
+          await cache.add(url);
+        } catch (err) {
+          console.warn(`[SW] Skip precache ${url}`, err);
+        }
+      }
     })
   );
   self.skipWaiting();
@@ -55,18 +61,24 @@ self.addEventListener("fetch", (event) => {
 
   // Spotify CDN images — stale-while-revalidate
   if (url.hostname.endsWith(".scdn.co") || url.hostname.endsWith(".spotifycdn.com")) {
-    event.respondWith(staleWhileRevalidate(event.request));
+    if (url.protocol.startsWith("http")) {
+      event.respondWith(staleWhileRevalidate(event.request));
+    }
     return;
   }
 
   // Static assets — cache-first
   if (CACHEABLE_EXTENSIONS.test(url.pathname)) {
-    event.respondWith(cacheFirst(event.request));
+    if (url.protocol.startsWith("http")) {
+      event.respondWith(cacheFirst(event.request));
+    }
     return;
   }
 
   // Navigation & other — network-first
-  event.respondWith(networkFirst(event.request));
+  if (url.protocol.startsWith("http")) {
+    event.respondWith(networkFirst(event.request));
+  }
 });
 
 async function cacheFirst(request) {
@@ -75,7 +87,7 @@ async function cacheFirst(request) {
 
   try {
     const response = await fetch(request);
-    if (response.ok) {
+    if (response.ok && request.url.startsWith("http")) {
       const cache = await caches.open(RUNTIME_CACHE);
       cache.put(request, response.clone());
     }
@@ -88,7 +100,7 @@ async function cacheFirst(request) {
 async function networkFirst(request) {
   try {
     const response = await fetch(request);
-    if (response.ok) {
+    if (response.ok && request.url.startsWith("http")) {
       const cache = await caches.open(RUNTIME_CACHE);
       cache.put(request, response.clone());
     }
@@ -110,7 +122,7 @@ async function staleWhileRevalidate(request) {
 
   const fetchPromise = fetch(request)
     .then((response) => {
-      if (response.ok) {
+      if (response.ok && request.url.startsWith("http")) {
         caches.open(RUNTIME_CACHE).then((cache) => {
           cache.put(request, response.clone());
         });
