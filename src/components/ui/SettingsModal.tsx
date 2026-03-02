@@ -84,7 +84,8 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
                     <h2 className="text-lg font-semibold text-white">Instellingen</h2>
                     <button
                         onClick={onClose}
-                        className="p-1.5 rounded-full text-white/40 hover:text-white hover:bg-white/10 transition-colors"
+                        className="p-2 sm:p-1.5 rounded-full text-white/40 hover:text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-radio-accent"
+                        aria-label="Sluiten"
                     >
                         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -108,7 +109,7 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
                                         const firstVoice = djOptionsByLocale[loc]?.[0];
                                         if (firstVoice) setDJVoice(firstVoice.value);
                                     }}
-                                    className={`flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl border transition-all ${locale === loc
+                                    className={`flex flex-col items-center justify-center gap-1.5 py-4 px-2 rounded-xl border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-radio-accent min-h-[80px] ${locale === loc
                                         ? "bg-radio-accent/10 border-radio-accent/30 text-white"
                                         : "bg-white/[0.02] border-white/5 text-white/50 hover:bg-white/[0.04] hover:text-white/80"
                                         }`}
@@ -131,7 +132,7 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
                                 <button
                                     key={opt.id}
                                     onClick={() => setTheme(opt.id as ThemeId)}
-                                    className={`flex flex-col items-center justify-center gap-2 p-3 rounded-xl border transition-all ${themeId === opt.id
+                                    className={`flex flex-col items-center justify-center gap-2 py-4 px-2 rounded-xl border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-radio-accent min-h-[80px] ${themeId === opt.id
                                         ? "bg-radio-accent/10 border-radio-accent/30 text-white"
                                         : "bg-white/[0.02] border-white/5 text-white/50 hover:bg-white/[0.04] hover:text-white/80"
                                         }`}
@@ -154,7 +155,7 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
                                 <button
                                     key={opt.value}
                                     onClick={() => setDJVoice(opt.value)}
-                                    className={`w-full flex items-center justify-between p-3 rounded-xl border transition-all text-left ${djVoice === opt.value
+                                    className={`w-full flex items-center justify-between p-4 sm:p-3 min-h-[64px] rounded-xl border transition-all text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-radio-accent ${djVoice === opt.value
                                         ? "bg-white/10 border-white/20"
                                         : "bg-white/[0.02] border-white/5 hover:bg-white/[0.04]"
                                         }`}
@@ -190,7 +191,8 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
                                     step="1"
                                     value={crossfadeDuration}
                                     onChange={(e) => setCrossfadeDuration(Number(e.target.value))}
-                                    className="w-full appearance-none h-1.5 bg-white/10 rounded-full outline-none [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white cursor-pointer"
+                                    className="w-full appearance-none h-2 bg-white/10 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-radio-accent [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white cursor-pointer"
+                                    aria-label="Crossfade duur"
                                 />
                                 <div className="flex justify-between mt-1.5 text-[10px] text-white/30">
                                     <span>Uit</span>

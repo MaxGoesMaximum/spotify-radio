@@ -53,8 +53,8 @@ export function VolumeKnob() {
   );
 
   return (
-    <div className="flex flex-col items-center gap-1.5" title={`Volume: ${Math.round(volume * 100)}% (\u2191\u2193)`}>
-      <div className="text-[9px] uppercase tracking-[0.15em] text-white/20 font-medium">
+    <div className="flex flex-col items-center gap-1.5 min-w-[64px]" title={`Volume: ${Math.round(volume * 100)}% (\u2191\u2193)`}>
+      <div className="text-[9px] uppercase tracking-[0.15em] text-white/20 font-medium" aria-hidden="true">
         {isMuted ? "Mute" : "Vol"}
       </div>
 
@@ -94,6 +94,21 @@ export function VolumeKnob() {
           style={{ transform: `rotate(${rotation}deg)` }}
           onMouseDown={handleMouseDown}
           whileHover={{ scale: 1.04 }}
+          role="slider"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(volume * 100)}
+          aria-label="Volume knop"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowUp" || e.key === "ArrowRight") {
+              e.preventDefault();
+              setVolume(Math.min(1, volume + 0.05));
+            } else if (e.key === "ArrowDown" || e.key === "ArrowLeft") {
+              e.preventDefault();
+              setVolume(Math.max(0, volume - 0.05));
+            }
+          }}
         >
           {/* Indicator line */}
           <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-[2px] h-2.5 bg-radio-accent rounded-full shadow-[0_0_6px_var(--theme-accent)]" />

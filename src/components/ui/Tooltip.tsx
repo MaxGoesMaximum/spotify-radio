@@ -40,15 +40,15 @@ export function Tooltip({
     const getPositionClasses = () => {
         switch (position) {
             case "top":
-                return "bottom-full left-1/2 -translate-x-1/2 mb-2";
+                return "bottom-[calc(100%+0.5rem)] left-1/2 -translate-x-1/2";
             case "bottom":
-                return "top-full left-1/2 -translate-x-1/2 mt-2";
+                return "top-[calc(100%+0.5rem)] left-1/2 -translate-x-1/2";
             case "left":
-                return "right-full top-1/2 -translate-y-1/2 mr-2";
+                return "right-[calc(100%+0.5rem)] top-1/2 -translate-y-1/2";
             case "right":
-                return "left-full top-1/2 -translate-y-1/2 ml-2";
+                return "left-[calc(100%+0.5rem)] top-1/2 -translate-y-1/2";
             default:
-                return "bottom-full left-1/2 -translate-x-1/2 mb-2";
+                return "bottom-[calc(100%+0.5rem)] left-1/2 -translate-x-1/2";
         }
     };
 
@@ -69,7 +69,7 @@ export function Tooltip({
                         exit="hidden"
                         variants={variants}
                         transition={{ duration: 0.15, ease: "easeOut" }}
-                        className={`absolute z-50 px-2 py-1 text-[10px] font-medium text-white/90 whitespace-nowrap bg-black/80 backdrop-blur-md rounded border border-white/10 shadow-xl pointer-events-none ${getPositionClasses()} ${className}`}
+                        className={`absolute z-50 px-2.5 py-1.5 text-[11px] font-medium text-white/90 whitespace-nowrap bg-radio-surface/95 backdrop-blur-md rounded-lg border border-white/10 shadow-xl pointer-events-none max-w-[90vw] overflow-hidden text-ellipsis ${getPositionClasses()} ${className}`}
                     >
                         {content}
                     </motion.div>

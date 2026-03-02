@@ -22,7 +22,7 @@ export function ConnectionBanner() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -40 }}
                     transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                    className="fixed top-0 left-0 right-0 z-[150] flex items-center justify-center gap-3 px-4 py-2.5 bg-orange-500/10 backdrop-blur-2xl border-b border-orange-500/15"
+                    className="fixed top-0 inset-x-0 z-[150] flex items-center justify-center gap-3 px-4 py-2.5 bg-orange-500/10 backdrop-blur-2xl border-b border-orange-500/15 pt-[max(env(safe-area-inset-top),_0.75rem)]"
                 >
                     <div className="w-2 h-2 rounded-full bg-orange-400 animate-pulse" />
                     <span className="text-orange-300 text-xs font-medium">
@@ -33,8 +33,8 @@ export function ConnectionBanner() {
                             <div
                                 key={i}
                                 className={`w-1.5 h-1.5 rounded-full ${i < reconnectAttempts
-                                        ? "bg-orange-400"
-                                        : "bg-orange-400/20"
+                                    ? "bg-orange-400"
+                                    : "bg-orange-400/20"
                                     }`}
                             />
                         ))}

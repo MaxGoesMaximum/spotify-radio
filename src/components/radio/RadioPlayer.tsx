@@ -185,7 +185,7 @@ export function RadioPlayer({ accessToken }: RadioPlayerProps) {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="w-full max-w-5xl mx-auto space-y-3"
+      className="w-full max-w-5xl mx-auto space-y-3 min-h-[calc(100dvh-5rem)] flex flex-col justify-center pb-safe"
     >
       {/* ═══ Status Bar ═══ */}
       <div className="flex items-center justify-between px-1 flex-wrap gap-y-2">

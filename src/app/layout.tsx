@@ -45,11 +45,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A84FF",
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
+  viewportFit: "cover",
 };
 
 import { NavigationBar } from "@/components/ui/NavigationBar";
@@ -65,7 +66,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="nl" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrains.variable}`}>
-      <body className="min-h-[100dvh] bg-radio-bg font-display antialiased overflow-x-hidden selection:bg-white/20 selection:text-white">
+      <body className="min-h-[100dvh] bg-radio-bg font-display antialiased overflow-x-hidden selection:bg-white/20 selection:text-white overscroll-none">
         <Providers>
           <WebVitals />
           <ServiceWorkerRegister />

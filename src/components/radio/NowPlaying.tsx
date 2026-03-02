@@ -97,7 +97,7 @@ export function NowPlaying({ accessToken }: NowPlayingProps) {
         animate={{ opacity: 1, x: 0 }}
         exit={{ opacity: 0, x: -20 }}
         transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
-        className="text-center lg:text-left space-y-2.5"
+        className="text-center lg:text-left space-y-2.5 min-h-[140px] flex flex-col justify-center"
         role="status"
         aria-live="polite"
         aria-label={`Now playing: ${currentTrack.name} by ${currentTrack.artists.map((a) => a.name).join(", ")}`}

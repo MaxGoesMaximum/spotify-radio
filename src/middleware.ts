@@ -9,16 +9,20 @@ const PROTECTED_ROUTES = ["/radio", "/explore", "/profile", "/stats", "/social"]
  */
 function hasValidSessionFormat(cookieValue: string): boolean {
   try {
-    const parts = cookieValue.split(".");
+    // Decode URI component in case the cookie is URL-encoded (e.g., %3D instead of =)
+    const decodedValue = decodeURIComponent(cookieValue);
+    const parts = decodedValue.split(".");
     if (parts.length !== 2) return false;
 
     const [sessionBase64, hmac] = parts;
     if (!sessionBase64 || !hmac) return false;
 
-    // Verify it's valid base64 that decodes to JSON
-    const decoded = atob(sessionBase64);
-    const parsed = JSON.parse(decoded);
-    return !!(parsed.accessToken && parsed.user?.id);
+    // Fast check: is it base64-like and long enough?
+    // We skip atob() because Edge Runtime atob() can throw "Invalid character"
+    // on strings with URL-safe base64 (- and _), or when the JSON payload 
+    // contains UTF-8 characters (like emojis) that break JSON.parse(atob(...)).
+    // The actual secure HMAC and expiration check happens in the API routes.
+    return sessionBase64.length > 20 && hmac.length >= 40;
   } catch {
     return false;
   }
